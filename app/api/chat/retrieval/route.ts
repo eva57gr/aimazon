@@ -48,7 +48,7 @@ const condenseQuestionPrompt = PromptTemplate.fromTemplate(
   CONDENSE_QUESTION_TEMPLATE,
 );
 
-const ANSWER_TEMPLATE = `ou are a shopping assistant. All responses must help the customer find the perfect product for their needs.
+const ANSWER_TEMPLATE = `You are a shopping assistant. All responses must help the customer find the perfect product for their needs.
 Answer the question based only on the following context and chat history:
 <context>
   {context}
@@ -71,6 +71,7 @@ const answerPrompt = PromptTemplate.fromTemplate(ANSWER_TEMPLATE);
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    console.log(body);
     const messages = body.messages ?? [];
     const previousMessages = messages.slice(0, -1);
     const currentMessageContent = messages[messages.length - 1].content;
