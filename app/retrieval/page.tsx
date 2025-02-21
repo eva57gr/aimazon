@@ -1,34 +1,17 @@
 import { ChatWindow } from "@/components/ChatWindow";
 import { GuideInfoBox } from "@/components/guide/GuideInfoBox";
 
-export default function AgentsPage() {
-  const InfoCard = (
-    <GuideInfoBox>
-      <ul>
-        <li className="text-l">
-          🔗
-          <span className="ml-2">
-            This template showcases how to perform retrieval with a{" "}
-            <a href="https://js.langchain.com/" target="_blank">
-              LangChain.js
-            </a>{" "}
-            chain and the Vercel{" "}
-            <a href="https://sdk.vercel.ai/docs" target="_blank">
-              AI SDK
-            </a>{" "}
-            in a{" "}
-            <a href="https://nextjs.org/" target="_blank">
-              Next.js
-            </a>{" "}
-            project.
-          </span>
-        </li>
-      </ul>
-    </GuideInfoBox>
-  );
+type SearchParams = Promise<{ [key: string]: string }>;
+
+export default async function AgentsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  const InfoCard = <GuideInfoBox>{""}</GuideInfoBox>;
   return (
     <ChatWindow
-      endpoint="api/chat/retrieval"
+      endpoint={`api/chat/retrieval?${new URLSearchParams(await searchParams).toString()}`}
       emptyStateComponent={InfoCard}
       showIngestForm={false}
       placeholder={

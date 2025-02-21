@@ -48,7 +48,11 @@ const condenseQuestionPrompt = PromptTemplate.fromTemplate(
   CONDENSE_QUESTION_TEMPLATE,
 );
 
-const ANSWER_TEMPLATE = `You are a shopping assistant. All responses must help the customer find the perfect product for their needs.
+const DEFAULT_ANSWER_PROMPT = `You are a shopping assistant. All responses must help the customer find the perfect product for their needs.`;
+
+const getAnswerPrompt = (userAnswerPrompt: string | null) =>
+  PromptTemplate.fromTemplate(`
+${userAnswerPrompt ?? DEFAULT_ANSWER_PROMPT}
 Answer the question based only on the following context and chat history:
 <context>
   {context}
@@ -59,8 +63,7 @@ Answer the question based only on the following context and chat history:
 </chat_history>
 
 Question: {question}
-`;
-const answerPrompt = PromptTemplate.fromTemplate(ANSWER_TEMPLATE);
+`);
 
 /**
  * This handler initializes and calls a retrieval chain. It composes the chain using
@@ -70,8 +73,10 @@ const answerPrompt = PromptTemplate.fromTemplate(ANSWER_TEMPLATE);
  */
 export async function POST(req: NextRequest) {
   try {
+    const searchParams = req.nextUrl.searchParams;
+    const userAnswerPrompt = searchParams.get("answerPrompt");
+    const answerPrompt = getAnswerPrompt(userAnswerPrompt);
     const body = await req.json();
-    console.log(body);
     const messages = body.messages ?? [];
     const previousMessages = messages.slice(0, -1);
     const currentMessageContent = messages[messages.length - 1].content;
