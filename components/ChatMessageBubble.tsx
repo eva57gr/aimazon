@@ -1,5 +1,30 @@
 import { cn } from "@/utils/cn";
 import type { Message } from "ai/react";
+import Image from "next/image";
+import Link from "next/link";
+
+interface ProductData {
+  Title: string;
+  Image: Array<{ url: string; width: number; height: number }>;
+  URL: string;
+}
+
+const ProductCard = ({ data }: { data: ProductData }) => {
+  const { Title: title, Image: image, URL: url } = data;
+
+  return (
+    <div className="mt-2 rounded-xl overflow-hidden p-4 relative grid gap-2 bg-secondary text-secondary-foreground">
+      <h3 className="truncate">{title}</h3>
+      <Image
+        src={image[0].url}
+        alt={title}
+        width={image[0].width}
+        height={image[0].height}
+      />
+      <Link href={url} target="_blank" className="inset-0 absolute"></Link>
+    </div>
+  );
+};
 
 export function ChatMessageBubble(props: {
   message: Message;
@@ -25,29 +50,16 @@ export function ChatMessageBubble(props: {
       <div className="whitespace-pre-wrap flex flex-col">
         <span>{props.message.content}</span>
 
-        {props.sources && props.sources.length ? (
-          <>
-            <code className="mt-4 mr-auto bg-primary px-2 py-1 rounded">
-              <h2>🔍 Sources:</h2>
-            </code>
-            <code className="mt-1 mr-2 bg-primary px-2 py-1 rounded text-xs">
-              {props.sources?.map((source, i) => (
-                <div className="mt-2" key={"source:" + i}>
-                  {i + 1}. &quot;{source.pageContent}&quot;
-                  {source.metadata?.loc?.lines !== undefined ? (
-                    <div>
-                      <br />
-                      Lines {source.metadata?.loc?.lines?.from} to{" "}
-                      {source.metadata?.loc?.lines?.to}
-                    </div>
-                  ) : (
-                    ""
-                  )}
-                </div>
-              ))}
-            </code>
-          </>
-        ) : null}
+        <div className="grid grid-cols-3 gap-4">
+          {props.sources && props.sources.length
+            ? props.sources?.map((source, i) => (
+                <ProductCard
+                  data={JSON.parse(source.pageContent)?.fields}
+                  key={"source:" + i}
+                />
+              ))
+            : null}
+        </div>
       </div>
     </div>
   );

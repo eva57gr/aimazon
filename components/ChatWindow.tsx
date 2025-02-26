@@ -37,13 +37,12 @@ function ChatMessages(props: {
           return <IntermediateStep key={m.id} message={m} />;
         }
 
-        const sourceKey = (props.messages.length - 1 - i).toString();
         return (
           <ChatMessageBubble
             key={m.id}
             message={m}
             aiEmoji={props.aiEmoji}
-            sources={props.sourcesForMessages[sourceKey]}
+            sources={props.sourcesForMessages[i]}
           />
         );
       })}

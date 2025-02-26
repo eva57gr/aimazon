@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
       JSON.stringify(
         documents.map((doc) => {
           return {
-            pageContent: doc.pageContent.slice(0, 50) + "...",
+            pageContent: doc.pageContent,
             metadata: doc.metadata,
           };
         }),
@@ -173,6 +173,7 @@ export async function POST(req: NextRequest) {
     return new StreamingTextResponse(stream, {
       headers: {
         "x-message-index": (previousMessages.length + 1).toString(),
+        "x-sources": serializedSources,
       },
     });
   } catch (e: any) {
