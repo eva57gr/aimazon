@@ -22,8 +22,8 @@ export const runtime = "edge";
 export async function POST(req: NextRequest) {
   try {
     const loader = new AirtableLoader({
-      tableId: "tblTlwdI98iiDH79k",
-      baseId: "app3QgSDP7FijEM4v",
+      tableId: "tbl6IPOIkwZwFhPay",
+      baseId: "appXftTOfWK7QqG3G",
     });
 
     const documents: Document[] = await loader.load();
