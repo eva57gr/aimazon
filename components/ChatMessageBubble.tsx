@@ -13,7 +13,7 @@ const ProductCard = ({ data }: { data: ProductData }) => {
   const { Title: title, Image: image, URL: url } = data;
 
   return (
-    <div className="mt-2 rounded-xl overflow-hidden p-4 relative grid gap-2 bg-secondary text-secondary-foreground">
+    <div className="mt-2 rounded-xl overflow-hidden p-4 relative grid gap-2 bg-secondary text-secondary-foreground w-36 shrink-0">
       <h3 className="truncate">{title}</h3>
       <Image
         src={image[0].url}
@@ -34,7 +34,7 @@ export function ChatMessageBubble(props: {
   return (
     <div
       className={cn(
-        `rounded-[24px] max-w-[80%] mb-8 flex`,
+        `rounded-[24px] mb-8 flex w-auto`,
         props.message.role === "user"
           ? "bg-secondary text-secondary-foreground px-4 py-2"
           : null,
@@ -47,18 +47,20 @@ export function ChatMessageBubble(props: {
         </div>
       )}
 
-      <div className="whitespace-pre-wrap flex flex-col">
+      <div className="whitespace-pre-wrap grid overflow-hidden shrink w-auto">
         <span>{props.message.content}</span>
 
-        <div className="grid grid-cols-3 gap-4">
-          {props.sources && props.sources.length
-            ? props.sources?.map((source, i) => (
-                <ProductCard
-                  data={JSON.parse(source.pageContent)?.fields}
-                  key={"source:" + i}
-                />
-              ))
-            : null}
+        <div className="w-full overflow-x-auto ">
+          <div className="flex gap-4 w-full">
+            {props.sources && props.sources.length
+              ? props.sources?.map((source, i) => (
+                  <ProductCard
+                    data={JSON.parse(source.pageContent)?.fields}
+                    key={"source:" + i}
+                  />
+                ))
+              : null}
+          </div>
         </div>
       </div>
     </div>
